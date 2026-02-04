@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useZoho } from "./hooks/ZohoContext";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { FaFileExcel, FaSpinner, FaCheck, FaUpload, FaBoxOpen } from "react-icons/fa";
+import { FaFileExcel, FaSpinner, FaUpload, FaBoxOpen } from "react-icons/fa";
 import * as XLSX from "xlsx";
 import "./App.css";
 
@@ -132,16 +132,12 @@ function App() {
 
         // 1. Поиск
         let productId = null;
-        // Экранируем спецсимволы (скобки, плюсы) для поиска
-        const safeName = productName.replace(/([()])/g, "\\$1"); 
-        // @ts-ignore - criteria search
-        const searchCriteria = `((Product_Name:equals:${encodeURIComponent(safeName)}))`;
         
         try {
             // Исправление ошибки TypeScript: приводим к any, так как метода может не быть в типах
             const searchResp = await (zohoObj.CRM.API as any).searchRecords({
                 Entity: MODULE_PRODUCTS,
-                Type: "word", // 'word' работает лучше для неточных совпадений, 'criteria' для точных
+                Type: "word", 
                 Query: productName
             });
 
