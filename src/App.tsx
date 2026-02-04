@@ -1,8 +1,8 @@
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useZoho } from "./hooks/ZohoContext";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { FaFileExcel, FaSpinner, FaUpload, FaBoxOpen } from "react-icons/fa";
+import { FaFileExcel, FaSpinner, FaCheck, FaUpload, FaBoxOpen } from "react-icons/fa";
 import * as XLSX from "xlsx";
 import "./App.css";
 
@@ -80,7 +80,7 @@ function App() {
     const group = (row["Grupa"] || "").toUpperCase();
     const attributes: any = {};
 
-    // !!! ВАЖНО: Замени 'Product_Category' на реальное API Name поля в CRM !!!
+    // !!! ВАЖНО: Убедитесь, что 'Product_Category' совпадает с API Name поля в CRM
     if (group.includes("SKRZYDŁA")) {
       attributes["Product_Category"] = "DRZWI POKOJOWE"; 
     } 
@@ -134,7 +134,7 @@ function App() {
         let productId = null;
         
         try {
-            // Исправление ошибки TypeScript: приводим к any, так как метода может не быть в типах
+            // Ищем по имени
             const searchResp = await (zohoObj.CRM.API as any).searchRecords({
                 Entity: MODULE_PRODUCTS,
                 Type: "word", 
@@ -198,7 +198,6 @@ function App() {
           };
           updateData[SUBFORM_NAME] = itemsToAdd;
 
-          // Исправление ошибки TypeScript: приводим к any, чтобы VS Code не ругался на updateRecord
           const updateResp = await (zohoObj.CRM.API as any).updateRecord({
               Entity: MODULE_ORDERS,
               APIData: updateData
@@ -207,9 +206,9 @@ function App() {
           if (updateResp.data && updateResp.data[0].code === "SUCCESS") {
               addLog("ГОТОВО! Заказ обновлен.", "success");
               toast.success("Импорт завершен!");
-              setTimeout(() => {
-                  window.ZOHO.CRM.UI.Popup.closeReload();
-              }, 3000);
+              // setTimeout(() => {
+              //     window.ZOHO.CRM.UI.Popup.closeReload();
+              // }, 3000);
           } else {
               addLog(`Ошибка обновления заказа: ${JSON.stringify(updateResp)}`, "error");
           }

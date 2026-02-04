@@ -4,9 +4,9 @@ declare global {
   interface ZohoCRM {
     API: {
       getRecord: (params: { Entity: string; RecordID: string }) => Promise<any>;
+      // Добавляем методы, необходимые для импорта
       searchRecords: (params: { Entity: string; Type: string; Query: string }) => Promise<any>;
       insertRecord: (params: { Entity: string; APIData: any; Trigger?: string[] }) => Promise<any>;
-      // ВОТ ЭТОГО НЕ ХВАТАЛО:
       updateRecord: (params: { Entity: string; APIData: any; Trigger?: string[] }) => Promise<any>;
       
       getOrgVariable: (params: string) => Promise<any>;

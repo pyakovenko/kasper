@@ -53,7 +53,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    overflow: hidden; /* Чтобы скролл был только в логах */
+    overflow: hidden; 
 }
 
 /* Upload Area */
@@ -195,6 +195,10 @@ body {
 .log-entry.success { color: #4ade80; }
 .log-entry.warning { color: #facc15; }
 .log-entry.error { color: #f87171; }
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
 
 @keyframes spin {
     0% { transform: rotate(0deg); }
